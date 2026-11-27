@@ -12,5 +12,6 @@ dependencies:
   common_cells: { git: "https://github.com/pulp-platform/common_cells.git", version: "1.32.0" }
 
 sources:
+  - src/axi_burst_splitter_gran.sv
   - src/axi_hazard_filter.sv
   - src/axi_throttle.sv
