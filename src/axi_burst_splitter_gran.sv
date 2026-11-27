@@ -267,7 +267,9 @@ module axi_burst_splitter_gran #(
           if (w_cnt_gnt) begin
             if (w_cnt_len < ({1'b0, len_limit_i} + 9'h001)) begin
               act_resp.b = mst_resp_i.b;
-              if (w_cnt_err) begin
+              // Keep this B's own error response (e.g. DECERR); an earlier fragment's error
+              // turns an OKAY into SLVERR.
+              if (w_cnt_err && !mst_resp_i.b.resp[1]) begin
                 act_resp.b.resp = axi_pkg::RESP_SLVERR;
               end
               act_resp.b_valid  = 1'b1;
@@ -287,7 +289,7 @@ module axi_burst_splitter_gran #(
       end
       BWait: begin
         act_resp.b = mst_resp_i.b;
-        if (b_err_q) begin
+        if (b_err_q && !mst_resp_i.b.resp[1]) begin
           act_resp.b.resp = axi_pkg::RESP_SLVERR;
         end
         act_resp.b_valid  = 1'b1;
