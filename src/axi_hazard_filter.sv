@@ -350,15 +350,14 @@ module axi_hazard_filter #(
   logic rd_idq_inp_req, rd_idq_inp_gnt, rd_idq_oup_valid;
   id_t  rd_idq_inp_id;
 
-  cc_id_queue #(
-    .IdWidth  ( AxiIdWidth    ),
-    .Capacity ( MaxWriteTxns  ),
-    .FullBw   ( 1'b1          ),
+  axi_id_queue #(
+    .ID_WIDTH  ( AxiIdWidth    ),
+    .CAPACITY ( MaxWriteTxns  ),
+    .FULL_BW   ( 1'b1          ),
     .data_t   ( wr_slot_idx_t )
   ) i_wr_id_queue (
     .clk_i,
     .rst_ni,
-    .clr_i            ( 1'b0              ),
     .inp_id_i         ( slv_req_i.aw.id   ),
     .inp_data_i       ( wr_free_idx       ),
     .inp_req_i        ( aw_hs             ),
@@ -381,15 +380,14 @@ module axi_hazard_filter #(
   assign rd_idq_inp_req = ar_hs | (aw_hs & aw_atop_r_resp);
   assign rd_idq_inp_id  = ar_hs ? slv_req_i.ar.id : slv_req_i.aw.id;
 
-  cc_id_queue #(
-    .IdWidth  ( AxiIdWidth    ),
-    .Capacity ( MaxReadTxns   ),
-    .FullBw   ( 1'b1          ),
+  axi_id_queue #(
+    .ID_WIDTH  ( AxiIdWidth    ),
+    .CAPACITY ( MaxReadTxns   ),
+    .FULL_BW   ( 1'b1          ),
     .data_t   ( rd_slot_idx_t )
   ) i_rd_id_queue (
     .clk_i,
     .rst_ni,
-    .clr_i            ( 1'b0              ),
     .inp_id_i         ( rd_idq_inp_id     ),
     .inp_data_i       ( rd_free_idx       ),
     .inp_req_i        ( rd_idq_inp_req    ),
