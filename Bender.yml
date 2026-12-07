@@ -13,5 +13,6 @@ dependencies:
 
 sources:
   - src/axi_burst_splitter_gran.sv
+  - src/axi_id_queue.sv
   - src/axi_hazard_filter.sv
   - src/axi_throttle.sv
